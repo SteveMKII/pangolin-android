@@ -130,6 +130,36 @@
                 android:name="android.service.quicksettings.TOGGLEABLE_TILE"
                 android:value="true" />
         </service>
+
+        <activity
+            android:name=".tasker.VpnConnectAction"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Connect Pangolin VPN">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".tasker.VpnDisconnectAction"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Disconnect Pangolin VPN">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".tasker.ExitNodeAction"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Set Pangolin Exit Node">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>

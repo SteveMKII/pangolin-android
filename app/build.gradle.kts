@@ -61,6 +61,7 @@ dependencies {
 
     // Security Crypto for encrypted storage
     implementation(libs.androidx.security.crypto)
+    implementation("com.joaomgcd:taskerpluginlibrary:0.4.10")
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.preference)
     implementation(libs.material)
