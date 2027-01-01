@@ -10,4 +10,5 @@ import net.pangolin.Pangolin.util.SiteResource
 @TaskerInputRoot
 class ExitNodeInput @JvmOverloads constructor(
     @TaskerInputField("id") val id: Int? = null,
+    @TaskerInputField("name") val name: String? = null
 )

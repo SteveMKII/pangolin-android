@@ -3,6 +3,7 @@ package net.pangolin.Pangolin.tasker.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
@@ -21,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import net.pangolin.Pangolin.tasker.ExitNodeInput
 import net.pangolin.Pangolin.ui.theme.PangolinTheme
 import net.pangolin.Pangolin.util.SiteResource
 
@@ -29,19 +31,24 @@ import net.pangolin.Pangolin.util.SiteResource
 fun ExitNodeSelector(
     currentNode: SiteResource?,
     exitNodes: List<SiteResource> = emptyList(),
-    onSelect: (id: Int?) -> Unit
+    onSelect: (ExitNodeInput) -> Unit
 ) {
 
     var expanded by remember { mutableStateOf(false) }
     var selectedNode by remember { mutableStateOf(currentNode) }
 
-    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
         ExposedDropdownMenuBox(
             expanded = expanded,
             onExpandedChange = { expanded = it }
         ) {
             OutlinedTextField(
-                value = selectedNode?.name ?: "None",
+                value = selectedNode?.name ?: "Unknown",
                 onValueChange = {},
                 readOnly = true,
                 label = { Text("Select Exit Node") },
@@ -74,7 +81,7 @@ fun ExitNodeSelector(
         }
 
         Button(
-            onClick = { onSelect(selectedNode?.siteResourceId) },
+            onClick = { onSelect(ExitNodeInput(selectedNode?.siteResourceId, selectedNode?.name)) },
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary
@@ -89,7 +96,6 @@ fun ExitNodeSelector(
 @Composable
 fun ExitNodeSelectorPreview() {
     PangolinTheme(darkTheme = true, dynamicColor = false) {
-        ExitNodeSelector(currentNode = null,emptyList(), {})
-
+        ExitNodeSelector(currentNode = null, emptyList(), {})
     }
 }

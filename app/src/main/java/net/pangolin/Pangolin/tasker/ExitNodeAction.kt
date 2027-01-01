@@ -26,8 +26,13 @@ class ExitNodeActionHelper(config: TaskerPluginConfig<ExitNodeInput>) :
     TaskerPluginConfigHelperNoOutput<ExitNodeInput, ExitNodeActionRunner>(config) {
     override val inputClass: Class<ExitNodeInput> get() = ExitNodeInput::class.java
     override val runnerClass: Class<ExitNodeActionRunner> get() = ExitNodeActionRunner::class.java
+    override val addDefaultStringBlurb = false
     override fun addToStringBlurb(input: TaskerInput<ExitNodeInput>, blurbBuilder: StringBuilder) {
-        blurbBuilder.append("Set Exit Node")
+        blurbBuilder.append("Current Node:")
+        val input = input.regular
+        val displayText =
+            if (input.id == null) " None" else "\n ID: ${input.id}\n Name: ${input.name ?: "Unknown"}"
+        blurbBuilder.append(displayText)
     }
 }
 
@@ -54,15 +59,15 @@ class ExitNodeAction : ComponentActivity(), TaskerPluginConfig<ExitNodeInput> {
                 Scaffold { innerPadding ->
                     val tunnelManager = TunnelManager.getInstance() ?: return@Scaffold
                     val exitNodeState by tunnelManager.exitNodeState.collectAsState()
-                    val currentSelectedNode = exitNodeState.nodes.find { it.siteResourceId == exitNodeState.activeId }
+                    val currentSelectedNode =
+                        exitNodeState.nodes.find { it.siteResourceId == exitNodeState.activeId }
 
-                    // Pass innerPadding into your layout or root container
                     Column(modifier = Modifier.padding(innerPadding)) {
                         ExitNodeSelector(
                             currentNode = currentSelectedNode,
                             exitNodes = exitNodeState.nodes
                         ) {
-                            currentInput = ExitNodeInput(id = it)
+                            currentInput = it
                             taskerHelper.finishForTasker()
                         }
                     }
