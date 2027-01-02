@@ -1,11 +1,11 @@
-package net.pangolin.Pangolin.tasker
+package net.pangolin.Pangolin.tasker.exitnode
 
 import kotlinx.serialization.Serializable
 import com.joaomgcd.taskerpluginlibrary.input.TaskerInputField
 import com.joaomgcd.taskerpluginlibrary.input.TaskerInputRoot
-import net.pangolin.Pangolin.util.SiteResource
+import kotlinx.serialization.InternalSerializationApi
 
-@OptIn(kotlinx.serialization.InternalSerializationApi::class)
+@OptIn(InternalSerializationApi::class)
 @Serializable
 @TaskerInputRoot
 class ExitNodeInput @JvmOverloads constructor(

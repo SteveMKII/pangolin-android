@@ -152,10 +152,90 @@
         </activity>
 
         <activity
-            android:name=".tasker.ExitNodeAction"
+            android:name=".tasker.exitnode.ExitNodeAction"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:label="Set Pangolin Exit Node">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".tasker.exitnode.EnableExitNodePrecedenceAction"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Enable Exit Node Precedence">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".tasker.exitnode.DisableExitNodePrecedenceAction"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Disable Exit Node Precedence">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".tasker.connection.dns.EnableDnsOverTunnelAction"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Enable DNS Over Tunnel">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".tasker.connection.dns.DisableDnsOverTunnelAction"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Disable DNS Over Tunnel">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".tasker.connection.alias.EnableAliasesAction"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Enable Aliases (DNS Override)">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".tasker.connection.alias.DisableAliasesAction"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Disable Aliases (DNS Override)">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".tasker.connection.dns.SetPrimaryDnsAction"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Set Primary DNS Server">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".tasker.connection.dns.SetSecondaryDnsAction"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Set Secondary DNS Server">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
             </intent-filter>

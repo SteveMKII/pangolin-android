@@ -1,4 +1,4 @@
-package net.pangolin.Pangolin.tasker.ui
+package net.pangolin.Pangolin.tasker.exitnode.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,7 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import net.pangolin.Pangolin.tasker.ExitNodeInput
+import net.pangolin.Pangolin.tasker.exitnode.ExitNodeInput
 import net.pangolin.Pangolin.ui.theme.PangolinTheme
 import net.pangolin.Pangolin.util.SiteResource
 

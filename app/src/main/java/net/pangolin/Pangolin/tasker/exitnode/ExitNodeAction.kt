@@ -1,4 +1,4 @@
-package net.pangolin.Pangolin.tasker
+package net.pangolin.Pangolin.tasker.exitnode
 
 import android.content.Context
 import android.os.Bundle
@@ -13,7 +13,7 @@ import com.joaomgcd.taskerpluginlibrary.runner.TaskerPluginResult
 import com.joaomgcd.taskerpluginlibrary.runner.TaskerPluginResultError
 import com.joaomgcd.taskerpluginlibrary.runner.TaskerPluginResultSucess
 import kotlinx.coroutines.runBlocking
-import net.pangolin.Pangolin.tasker.ui.ExitNodeSelector
+import net.pangolin.Pangolin.tasker.exitnode.ui.ExitNodeSelector
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
