@@ -44,7 +44,7 @@ fun MtuInputField(onSave: (mtu: String) -> Unit) {
             modifier = Modifier.fillMaxWidth()
         )
         Button(onClick = {
-            val isValid = mtu.startsWith("%") || mtu.isBlank() || (mtu.toIntOrNull() in 576..65536)
+            val isValid = mtu.startsWith("%") || mtu.isBlank() || mtu.toIntOrNull() in 576..65536
             if (!isValid) {
                 isError = true
                 return@Button
